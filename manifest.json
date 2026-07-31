@@ -1,0 +1,22 @@
+{
+  "name": "MyNews — لوحة الأخبار",
+  "short_name": "MyNews",
+  "description": "لوحة قيادة شخصية لمتابعة أخبار التقنية والألعاب والرياضة والميديا والمعرفة من مصادر عربية وغربية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070a12",
+  "theme_color": "#0b0f1a",
+  "categories": ["news", "productivity"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

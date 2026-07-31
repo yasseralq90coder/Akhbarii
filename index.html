@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f1a" />
+  <meta name="description" content="لوحة قيادة أخبارك الشخصية — حاسب، ألعاب، رياضة، دين، ميديا ومعرفة في مكان واحد." />
+  <title>لوحة الأخبار — MyNews</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- خلفيات متوهجة زخرفية -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <main class="bento" id="bento">
+
+    <!-- ============ HEADER ============ -->
+    <header class="widget widget--header" style="grid-area: header;">
+      <div class="header-left">
+        <div class="header-brand">
+          <span class="brand-dot"></span>
+          <h1>لوحة الأخبار</h1>
+        </div>
+        <div class="header-dates">
+          <span id="hijriDate" class="date-hijri">…</span>
+          <span class="date-sep">•</span>
+          <span id="gregDate" class="date-greg">…</span>
+        </div>
+      </div>
+
+      <div class="header-clock" id="clock">--:--</div>
+
+      <div class="header-prayers" id="prayers">
+        <div class="prayer-loading">جارٍ تحديد مواقيت الصلاة…</div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="continueBtn" title="أكمل المشاهدة">▶<span class="badge" id="continueCount"></span></button>
+        <button class="icon-btn" id="addFeedBtn" title="إضافة مصدر سريع">＋</button>
+        <button class="icon-btn" id="refreshBtn" title="تحديث الكل">⟳</button>
+        <button class="icon-btn" id="settingsBtn" title="الإعدادات">⚙</button>
+      </div>
+    </header>
+
+    <!-- ============ COMPUTING & SYSTEMS ============ -->
+    <section class="widget" data-widget="computing" style="grid-area: computing;">
+      <div class="widget-head">
+        <h2><span class="wi">🖥️</span> الحاسب والأنظمة</h2>
+        <div class="src-tabs" data-box="computing"></div>
+      </div>
+      <div class="feed" id="computing"><div class="feed-skeleton"></div></div>
+    </section>
+
+    <!-- ============ GAMING ============ -->
+    <section class="widget" data-widget="gaming" style="grid-area: gaming;">
+      <div class="widget-head">
+        <h2><span class="wi">🎮</span> الألعاب والريترو</h2>
+        <div class="src-tabs" data-box="gaming"></div>
+      </div>
+      <div class="feed" id="gaming"><div class="feed-skeleton"></div></div>
+    </section>
+
+    <!-- ============ SPORTS ============ -->
+    <section class="widget" data-widget="sports" style="grid-area: sports;">
+      <div class="widget-head">
+        <h2><span class="wi">⚽</span> الرياضة</h2>
+        <div class="src-tabs" data-box="sports"></div>
+      </div>
+      <div class="feed" id="sports"><div class="feed-skeleton"></div></div>
+    </section>
+
+    <!-- ============ KNOWLEDGE ============ -->
+    <section class="widget" data-widget="knowledge" style="grid-area: knowledge;">
+      <div class="widget-head">
+        <h2><span class="wi">📚</span> المعرفة والتاريخ</h2>
+        <div class="src-tabs" data-box="knowledge"></div>
+      </div>
+      <div class="feed" id="knowledge"><div class="feed-skeleton"></div></div>
+    </section>
+
+    <!-- ============ RELIGION (wide) ============ -->
+    <section class="widget widget--media" data-widget="religion" style="grid-area: religion;">
+      <div class="widget-head">
+        <h2><span class="wi">🕌</span> الدين — على منهج السلف</h2>
+        <div class="src-tabs" data-box="religion"></div>
+      </div>
+      <div class="feed feed--media" id="religion"><div class="feed-skeleton"></div></div>
+    </section>
+
+    <!-- ============ MEDIA & YOUTUBE (wide) ============ -->
+    <section class="widget widget--media" data-widget="media" style="grid-area: media;">
+      <div class="widget-head">
+        <h2><span class="wi">▶️</span> ميديا ويوتيوب</h2>
+        <div class="src-tabs" data-box="media"></div>
+      </div>
+      <div class="feed feed--media" id="media"><div class="feed-skeleton"></div></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>MyNews PWA — يعمل بدون إنترنت · بياناتك محفوظة محلياً</span>
+    <span id="netStatus" class="net-status">●</span>
+  </footer>
+
+  <!-- ============ ARTICLE / VIDEO MODAL ============ -->
+  <div class="modal-overlay" id="modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <span class="modal-source" id="modalSource"></span>
+        <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <h2 id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+        <div class="modal-content" id="modalContent"></div>
+      </div>
+      <div class="modal-foot">
+        <a href="#" target="_blank" rel="noopener" class="btn-open" id="modalOpen">فتح المصدر الأصلي ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ QUICK ADD FEED ============ -->
+  <div class="modal-overlay" id="feedModal" aria-hidden="true">
+    <div class="modal modal--small" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <span class="modal-source">إضافة مصدر سريع</span>
+        <button class="modal-close" id="feedModalClose" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint">ألصق رابط RSS من أي موقع، أو قناة يوتيوب، أو حساب تويتر عبر خدمة RSS.</p>
+        <label class="field"><span>الصندوق</span>
+          <select id="feedBox"></select>
+        </label>
+        <label class="field"><span>اسم المصدر</span>
+          <input type="text" id="feedName" placeholder="مثال: قناتي المفضلة" />
+        </label>
+        <label class="field"><span>رابط RSS</span>
+          <input type="url" id="feedUrl" placeholder="https://example.com/feed" dir="ltr" />
+        </label>
+        <details class="tips">
+          <summary>كيف أتابع يوتيوب وتويتر؟</summary>
+          <ul>
+            <li><b>يوتيوب:</b> <code dir="ltr">https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID</code></li>
+            <li><b>تويتر / X:</b> عبر خدمة RSS مثل rss.app أو nitter.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-open" id="feedSave">حفظ المصدر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SETTINGS PANEL ============ -->
+  <div class="modal-overlay" id="settingsModal" aria-hidden="true">
+    <div class="modal modal--wide" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <span class="modal-source">⚙ الإعدادات</span>
+        <button class="modal-close" id="settingsClose" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body settings-body">
+
+        <section class="set-block">
+          <h3>العرض</h3>
+          <label class="field-row">
+            <span>عدد الأخبار في كل صندوق</span>
+            <input type="number" id="setItemCount" min="3" max="30" step="1" />
+          </label>
+          <label class="field-row">
+            <span>حجم الخط</span>
+            <select id="setFontScale">
+              <option value="0.9">صغير</option>
+              <option value="1">عادي</option>
+              <option value="1.12">كبير</option>
+            </select>
+          </label>
+          <label class="field-row">
+            <span>لون التمييز</span>
+            <input type="color" id="setAccent" />
+          </label>
+        </section>
+
+        <section class="set-block">
+          <h3>الصناديق</h3>
+          <p class="hint">أظهر/أخفِ الصناديق. اسحب لإعادة الترتيب.</p>
+          <ul class="box-list" id="boxList"></ul>
+        </section>
+
+        <section class="set-block">
+          <h3>المصادر</h3>
+          <p class="hint">فعّل/عطّل أي مصدر، أو احذف مصادرك المخصّصة.</p>
+          <div class="src-manager" id="srcManager"></div>
+        </section>
+
+        <section class="set-block">
+          <h3>مواقيت الصلاة</h3>
+          <label class="field-row">
+            <span>طريقة الحساب</span>
+            <select id="setPrayerMethod">
+              <option value="4">أم القرى (مكة)</option>
+              <option value="5">الهيئة المصرية</option>
+              <option value="3">رابطة العالم الإسلامي</option>
+              <option value="2">الجمعية الإسلامية (أمريكا)</option>
+              <option value="1">كراتشي</option>
+            </select>
+          </label>
+          <label class="field-row">
+            <span>المدينة (اختياري)</span>
+            <input type="text" id="setCity" placeholder="اترك فارغاً لاستخدام موقعك" />
+          </label>
+          <button class="btn-ghost" id="setCityApply">تطبيق المدينة</button>
+        </section>
+
+        <section class="set-block">
+          <h3>النسخ الاحتياطي (JSON)</h3>
+          <p class="hint">احفظ كل إعداداتك ومصادرك وسجلّ القراءة والمشاهدة، أو استعدها على أي جهاز.</p>
+          <div class="btn-grid">
+            <button class="btn-open" id="exportBtn">⬇ تصدير نسخة</button>
+            <button class="btn-ghost" id="importBtn">⬆ استيراد نسخة</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden />
+            <button class="btn-danger" id="resetBtn">↺ إعادة للافتراضي</button>
+          </div>
+          <textarea id="jsonArea" class="json-area" dir="ltr" placeholder="أو ألصق JSON هنا ثم اضغط استيراد نص" spellcheck="false"></textarea>
+          <button class="btn-ghost" id="importTextBtn">استيراد من النص أعلاه</button>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONTINUE WATCHING ============ -->
+  <div class="modal-overlay" id="continueModal" aria-hidden="true">
+    <div class="modal modal--wide" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <span class="modal-source">▶ أكمل المشاهدة</span>
+        <button class="modal-close" id="continueClose" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint">المقاطع التي بدأتها ولم تُكملها. تابع من حيث توقفت، أو تخطَّ ما لا تريد.</p>
+        <div class="continue-list" id="continueList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
